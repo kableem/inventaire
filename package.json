@@ -1,0 +1,21 @@
+{
+  "name": "inventaire-kablem",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install && cd ../mobile && npm install",
+    "base": "node backend/scripts/creer-base.js",
+    "migrer": "node backend/scripts/migrer.js",
+    "dev": "concurrently -n API,WEB,MOBILE -c blue,red,green \"npm run dev --prefix backend\" \"npm start --prefix frontend\" \"npm start --prefix mobile\"",
+    "tout": "concurrently -n API,WEB,MOBILE -c blue,red,green \"npm run dev --prefix backend\" \"npm start --prefix frontend\" \"npm start --prefix mobile\"",
+    "backend": "npm run dev --prefix backend",
+    "frontend": "npm start --prefix frontend",
+    "mobile": "npm start --prefix mobile",
+    "test": "npm test --prefix backend",
+    "build": "npm run build --prefix frontend && npm run build --prefix mobile",
+    "serveur": "npm start --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5"
+  }
+}

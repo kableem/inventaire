@@ -1,0 +1,20 @@
+.stats { grid-template-columns: repeat(3, 1fr); }
+
+.direct { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; font-size: 13px; color: var(--vert); font-weight: 600; }
+.direct i { width: 8px; height: 8px; border-radius: 50%; background: var(--vert); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+.exports { display: flex; gap: 10px; }
+.exports a { text-decoration: none; }
+
+.nombre { text-align: right; font-variant-numeric: tabular-nums; }
+.gris { color: var(--gris) !important; font-variant-numeric: tabular-nums; }
+
+tr.nouveau td { animation: arrive 3s ease-out; }
+@keyframes arrive { from { background: #c9eed9; } }
+
+.qr-autre { display: inline-block; max-width: 260px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; font-family: Consolas, monospace; color: var(--gris); }
+
+@media (max-width: 760px) {
+  .stats { grid-template-columns: 1fr; }
+}

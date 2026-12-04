@@ -1,0 +1,35 @@
+.bouton-tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px 0 12px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #e02222, #b81818);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px -10px rgba(224, 34, 34, 0.8);
+  cursor: pointer;
+}
+.bouton-tel:hover { filter: brightness(1.07); }
+.bouton-tel svg { width: 22px; height: 22px; fill: currentColor; }
+
+.modale { max-width: 440px; }
+.qr { display: grid; place-items: center; width: 240px; height: 240px; margin: 18px auto 0; background: #fff; border: 1px solid var(--bord); border-radius: 16px; }
+.qr img { width: 220px; height: 220px; transition: opacity 0.2s; }
+.qr img.pale { opacity: 0.3; }
+.qr-vide { color: var(--gris); }
+
+.adresse { margin: 12px auto 0; padding: 8px 12px; text-align: center; font: 700 18px Consolas, monospace; color: var(--bleu); background: #f4f7fb; border-radius: 8px; user-select: all; }
+.alerte { margin: 10px 0 0; padding: 8px 12px; font-size: 14px; color: var(--orange) !important; background: #fff2df; border-radius: 8px; }
+ol { margin: 14px 0 0; padding-left: 20px; line-height: 1.6; color: var(--texte); }
+.pied { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.pied small { color: var(--gris); }
+.pied .btn { margin-left: auto; }
+
+@media (max-width: 600px) {
+  .bouton-tel span { display: none; }
+  .bouton-tel { padding: 0 10px; }
+}

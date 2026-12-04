@@ -1,0 +1,56 @@
+<button type="button" class="bouton-tel" (click)="ouvrir()" title="Ouvrir le scan sur le téléphone">
+  <svg viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13-2h-2v3h-3v2h3v3h2v-3h3v-2h-3v-3z" /></svg>
+  <span>Téléphone</span>
+</button>
+
+@if (ouverte()) {
+  <div class="fond" (click)="ouverte.set(false)">
+    <div class="modale" (click)="$event.stopPropagation()">
+      <div class="modale-entete">
+        <h2>Scanner avec le téléphone</h2>
+        <button type="button" class="icone-btn" (click)="ouverte.set(false)" aria-label="Fermer">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
+        </button>
+      </div>
+
+      <div class="qr">
+        @if (telephone()?.qr; as qr) {
+          <img [src]="qr" alt="QR code de l'application mobile" [class.pale]="calcul()" />
+        } @else {
+          <span class="qr-vide">{{ calcul() ? 'Calcul…' : 'Pas de QR' }}</span>
+        }
+      </div>
+
+      @if (telephone(); as t) {
+        @if (t.url) {
+          <div class="adresse">{{ t.url }}</div>
+        } @else {
+          <p class="alerte">Le PC n'est connecté à aucun réseau : connectez-le au Wi-Fi puis « Actualiser ».</p>
+        }
+        @if (!t.mobile_lance) {
+          <p class="alerte">L'application mobile n'est pas encore lancée : relancez <b>npm run dev</b>, attendez 1 à 2 minutes, puis « Actualiser ».</p>
+        }
+      }
+      @if (erreur()) {
+        <p class="alerte">{{ erreur() }}</p>
+      }
+
+      <ol>
+        <li>Téléphone sur le <b>même Wi-Fi</b> que ce PC.</li>
+        <li>Scannez ce QR avec l'appareil photo du téléphone.</li>
+        <li>Avertissement de sécurité : « Paramètres avancés », puis « Continuer ».</li>
+        <li>Wi-Fi du PC changé ? <b>Actualiser</b>, puis rescannez le nouveau QR.</li>
+      </ol>
+
+      <div class="pied">
+        @if (telephone(); as t) {
+          <small>Calculé à {{ t.calcule_le | date: 'HH:mm:ss' }}</small>
+        }
+        <button type="button" class="btn btn-principal" [disabled]="calcul()" (click)="actualiser()">
+          <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" /></svg>
+          {{ calcul() ? 'Actualisation…' : 'Actualiser' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
