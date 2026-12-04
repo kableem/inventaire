@@ -4,18 +4,13 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env'), quiet: true });
 const mysql = require('mysql2/promise');
+const optionsMysql = require('../src/connexion-mysql');
 
 const BASE = 'inventaire_kablem_test';
 
 module.exports = async function creerBaseDeTest() {
   if (!BASE.endsWith('_test')) throw new Error('Les tests ne tournent que sur une base _test');
-  const c = await mysql.createConnection({
-    host: process.env.DB_HOST,
-    port: process.env.DB_PORT,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    multipleStatements: true,
-  });
+  const c = await mysql.createConnection(optionsMysql({ multipleStatements: true }));
   const dossier = path.join(__dirname, '..', 'database');
   const lire = (f) => fs.readFileSync(path.join(dossier, f), 'utf8').replace(/\binventaire_kablem\b/g, BASE);
   await c.query(`DROP DATABASE IF EXISTS ${BASE}`);

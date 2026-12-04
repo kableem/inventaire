@@ -5,15 +5,13 @@ require('dotenv').config({ path: require('path').join(__dirname, '..', '.env'), 
 const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
+const optionsMysql = require('../src/connexion-mysql');
 
 const BASE = process.env.DB_NAME || 'inventaire_kablem';
 const DOSSIER = path.join(__dirname, '..', 'database', 'migrations');
 
 (async () => {
-  const c = await mysql.createConnection({
-    host: process.env.DB_HOST, port: process.env.DB_PORT, user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD, multipleStatements: true,
-  });
+  const c = await mysql.createConnection(optionsMysql({ multipleStatements: true }));
   try {
     for (const f of fs.readdirSync(DOSSIER).filter((f) => f.endsWith('.sql')).sort()) {
       await c.query(fs.readFileSync(path.join(DOSSIER, f), 'utf8').replace(/\binventaire_kablem\b/g, BASE));

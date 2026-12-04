@@ -7,6 +7,7 @@ require('dotenv').config({ path: require('path').join(__dirname, '..', '.env'), 
 const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
+const optionsMysql = require('../src/connexion-mysql');
 
 const BASE = process.env.DB_NAME || 'inventaire_kablem';
 const DOSSIER = path.join(__dirname, '..', 'database');
@@ -19,10 +20,7 @@ const migrations = () => fs.readdirSync(path.join(DOSSIER, 'migrations')).filter
   if (process.env.DB_PASSWORD === undefined) {
     throw new Error('backend/.env manquant : copiez backend/.env.example en backend/.env et remplissez DB_PASSWORD.');
   }
-  const c = await mysql.createConnection({
-    host: process.env.DB_HOST, port: process.env.DB_PORT, user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD, multipleStatements: true,
-  });
+  const c = await mysql.createConnection(optionsMysql({ multipleStatements: true }));
   try {
     const [[{ n }]] = await c.query('SELECT COUNT(*) AS n FROM information_schema.tables WHERE table_schema = ?', [BASE]);
     if (n && !remplacer) {
